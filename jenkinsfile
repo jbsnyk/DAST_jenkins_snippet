@@ -1,0 +1,22 @@
+ stages {
+        stage('Probely Security Scan') {
+            steps {
+                sh '''#!/bin/bash
+                    set -e
+                   
+                    # 1. Environment Setup
+                    python3 -m venv venv
+                    . venv/bin/activate
+                    pip install --upgrade pip
+                    pip install probely
+                   
+                    # 2. Run Scan
+                    # Jenkins automatically masks the 'password' parameter in the logs
+               
+                   
+                    echo "Starting & Monitoring scan progress..."
+                    probely targets follow-scan "$PROBELY_TARGET_ID" --api-key "$PROBELY_API_KEY"
+                '''
+            }
+        }
+    }
