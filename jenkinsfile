@@ -10,10 +10,7 @@
                     pip install --upgrade pip
                     pip install probely
                    
-                    # 2. Run Scan
-                    # Jenkins automatically masks the 'password' parameter in the logs
-               
-                   
+                    # 2. Run Scan 
                     echo "Starting & Monitoring scan progress..."
                     probely targets follow-scan "$PROBELY_TARGET_ID" --api-key "$PROBELY_API_KEY"
                 '''
